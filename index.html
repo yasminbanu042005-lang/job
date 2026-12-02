@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Student Job Details</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@600&display=swap">
+<style>
+:root{--bg:#eef2f7;--surface:#fff;--ink:#14213d;--muted:#5b6b82;--line:#d5dde8;--brand:#1b3a6b;--brand-ink:#fff;--accent:#0f7c8a;--err:#b42318;--ok:#157347;--head:#e6ecf5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--surface:#16213a;--ink:#e8eef8;--muted:#9fb0c8;--line:#2b3b5c;--brand:#6c9be8;--brand-ink:#0b1426;--accent:#4cc3d1;--err:#ff8a7e;--ok:#5fd09a;--head:#1d2b49}}
+:root[data-theme="dark"]{--bg:#0e1626;--surface:#16213a;--ink:#e8eef8;--muted:#9fb0c8;--line:#2b3b5c;--brand:#6c9be8;--brand-ink:#0b1426;--accent:#4cc3d1;--err:#ff8a7e;--ok:#5fd09a;--head:#1d2b49}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+header{background:var(--brand);color:var(--brand-ink);padding:24px 20px 0}
+.in,main{max-width:1040px;margin:0 auto}
+h1{font:600 28px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 4px}
+header p{margin:0 0 16px;opacity:.85}
+.tabs{display:flex;gap:4px}
+.tab{background:transparent;color:var(--brand-ink);border:0;border-radius:6px 6px 0 0;padding:10px 20px;opacity:.75;font:inherit;font-weight:500;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--bg);color:var(--brand);opacity:1}
+main{padding:24px 16px 48px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px;margin-bottom:24px}
+h2{font:600 18px/1.3 "IBM Plex Sans",sans-serif;margin:0 0 16px;color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 20px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:500;font-size:14px;margin-bottom:6px}
+input,select{width:100%;padding:10px 12px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.invalid{border-color:var(--err)}
+.err{color:var(--err);font-size:13px;min-height:18px;margin-top:4px}
+.hint{color:var(--muted);font-size:13px;margin-top:4px}
+.radios{display:flex;gap:20px;padding-top:8px}
+.radios label{display:flex;align-items:center;gap:6px;font-weight:400;margin:0}
+.radios input{width:auto}
+.photo{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.frame{width:105px;height:135px;border:2px dashed var(--line);border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:var(--muted);overflow:hidden;background:var(--head)}
+.frame img{width:100%;height:100%;object-fit:cover}
+.actions{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-weight:500;padding:10px 20px;border-radius:6px;border:1px solid var(--brand);cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+.primary{background:var(--brand);color:var(--brand-ink)}
+.ghost{background:transparent;color:var(--brand)}
+.status{margin:0 0 16px;padding:10px 12px;border-radius:6px;background:var(--head);font-weight:500}
+.status.good{color:var(--ok)}.status.bad{color:var(--err)}
+.login{max-width:380px;margin:0 auto}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.bar input{max-width:280px}
+.stats{color:var(--muted);font-size:14px}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:900px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{background:var(--head);color:var(--brand);font-weight:600}
+td img{width:35px;height:45px;object-fit:cover;border-radius:2px;display:block}
+.empty{color:var(--muted);padding:16px 0 0}
+.del{padding:4px 10px;font-size:13px;color:var(--err);border-color:var(--err);background:transparent}
+.pvgrid{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:16px}
+dl{margin:0;display:grid;grid-template-columns:140px 1fr;gap:8px 16px;flex:1;min-width:240px}
+dt{color:var(--muted);font-size:14px}dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>Student Job Details</h1><p>Record each student’s course, job role, company and contact information.</p>
+<div class="tabs" role="tablist"><button class="tab" role="tab" id="t1" aria-selected="true">Student form</button><button class="tab" role="tab" id="t2" aria-selected="false">Admin dashboard</button></div></div></header>
+<main>
+<section id="p1">
+<form id="f" class="card" novalidate>
+<h2>Student details</h2>
+<div id="msg" class="status" hidden role="status"></div>
+<div class="grid">
+<div class="full"><label for="name">Full name</label><input id="name" autocomplete="name" placeholder="e.g. Priya Raman"><div class="err" data-e="name"></div></div>
+<div><label id="gl">Gender</label><div class="radios" role="radiogroup" aria-labelledby="gl">
+<label><input type="radio" name="gender" value="Male">Male</label>
+<label><input type="radio" name="gender" value="Female">Female</label>
+<label><input type="radio" name="gender" value="Other">Other</label></div><div class="err" data-e="gender"></div></div>
+<div><label for="age">Age</label><input id="age" type="number" inputmode="numeric" min="17" max="40" placeholder="17 to 40"><div class="err" data-e="age"></div></div>
+<div><label for="degree">Degree</label><select id="degree"><option value="">Select degree</option><option>BSc CS</option><option>MSc CS</option><option>BCA</option><option>MCA</option></select><div class="err" data-e="degree"></div></div>
+<div><label for="role">Job role</label><select id="role"><option value="">Select job role</option><option>Developer</option><option>Analyst</option><option>Tester</option><option>Software Architect</option></select><div class="err" data-e="role"></div></div>
+<div class="full"><label for="company">Company</label><select id="company"><option value="">Select company</option><option>Wipro</option><option>Infosys</option><option>TCS</option><option>Microsoft</option></select><div class="err" data-e="company"></div></div>
+<div><label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com"><div class="err" data-e="email"></div></div>
+<div><label for="phone">Contact number</label><input id="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit mobile number"><div class="err" data-e="phone"></div></div>
+<div class="full"><label for="photo">Photograph</label>
+<div class="photo"><div class="frame" id="frame">Photo preview</div>
+<div style="flex:1;min-width:220px"><input id="photo" type="file" accept="image/jpeg,image/png">
+<div class="hint">JPG or PNG. Any size is accepted; large photos are shrunk automatically when saved.</div><div class="err" data-e="photo"></div></div></div></div>
+</div>
+<div class="actions"><button class="primary" type="submit" id="save">Preview details</button><button class="ghost" type="reset">Clear form</button></div>
+</form>
+<div id="pv" class="card" hidden>
+<h2>Preview your details</h2>
+<div id="pmsg" class="status" hidden role="status"></div>
+<div class="pvgrid"><div class="frame" id="pvph" style="width:105px;height:135px"></div><dl id="pvdl"></dl></div>
+<div class="actions"><button class="primary" type="button" id="pconf">Confirm and save</button><button class="ghost" type="button" id="ppdf">Download PDF</button><button class="ghost" type="button" id="pedit">Edit details</button></div>
+</div>
+</section>
+
+<section id="p2" hidden>
+<form id="lf" class="card login" novalidate>
+<h2>Admin sign in</h2>
+<div class="err" id="lerr" role="alert"></div>
+<label for="u">User name</label><input id="u" autocomplete="username">
+<div style="height:12px"></div>
+<label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
+<div class="actions"><button class="primary" type="submit">Sign in</button></div>
+</form>
+<div id="dash" class="card" hidden>
+<div class="bar"><h2 style="margin:0">Submitted students (<span id="count">0</span>)</h2>
+<div class="actions" style="margin:0"><input id="q" type="search" placeholder="Search name, email or company" aria-label="Search submissions"><button class="primary" id="csv">Download CSV</button><button class="ghost" id="ref">Refresh</button><button class="ghost" id="out">Sign out</button></div></div>
+<div id="dmsg" class="status" hidden role="status"></div>
+<div class="wrap"><table><thead><tr><th>Photo</th><th>Name</th><th>Gender</th><th>Age</th><th>Degree</th><th>Job role</th><th>Company</th><th>Email</th><th>Contact</th><th>Submitted</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="empty" id="empty">No submissions to show yet.</p>
+</div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+/* Paste the Web app URL from Google Apps Script here (see README.md) */
+var SCRIPT_URL="https://script.google.com/macros/s/AKfycby9lKUppr5HVjeGXehPflrfBY2w87C3TZ2gN9znHWlIv34l80EoVVZMKtOcGe7rxX1K/exec";
+
+var $=function(i){return document.getElementById(i)};
+var pending=null,records=[],cred=null,photoData="";
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function note(el,t,cls){el.textContent=t;el.className="status "+(cls||"");el.hidden=!t}
+function show(n){$("p1").hidden=n!==1;$("p2").hidden=n!==2;$("t1").setAttribute("aria-selected",n===1);$("t2").setAttribute("aria-selected",n===2)}
+$("t1").onclick=function(){show(1)};$("t2").onclick=function(){show(2)};
+
+/* talk to Google Apps Script (text/plain avoids a CORS preflight) */
+function post(action,data){
+if(/PASTE_YOUR/.test(SCRIPT_URL))return Promise.reject({code:"not_configured"});
+return fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({action:action},data||{}))})
+.then(function(r){return r.json()}).then(function(j){if(!j.ok)throw {code:j.error||"error",message:j.message};return j})}
+function why(e){
+if(e&&e.code==="not_configured")return "This page is not connected to Google Sheets yet. Add the web app URL in index.html (see README).";
+if(e&&e.code==="bad_login")return "User name or password is incorrect.";
+if(e&&e.message)return e.message;
+return "Could not reach Google Sheets. Check your connection and the web app URL."}
+function saveFile(name,data,type){var b=new Blob([data],{type:type}),a=document.createElement("a"),u=URL.createObjectURL(b);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1500)}
+
+/* form validation */
+function setErr(k,m){var e=document.querySelector('[data-e="'+k+'"]');e.textContent=m||"";var el=$(k);if(el&&el.tagName!=="DIV")el.classList.toggle("invalid",!!m)}
+function validate(){
+var ok=true,v;
+function chk(k,bad,msg){if(bad){setErr(k,msg);ok=false}else setErr(k,"")}
+v=$("name").value.trim();chk("name",!/^[A-Za-z][A-Za-z .'-]{1,59}$/.test(v),"Enter a name with letters only (2 to 60 characters).");
+chk("gender",!document.querySelector('input[name="gender"]:checked'),"Select a gender.");
+v=$("age").value;chk("age",!/^\d{2}$/.test(v)||+v<17||+v>40,"Enter an age between 17 and 40.");
+["degree","role","company"].forEach(function(k){chk(k,!$(k).value,"Select an option from the list.")});
+v=$("email").value.trim();chk("email",!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(v),"Enter a valid email, such as name@example.com.");
+v=$("phone").value.trim();chk("phone",!/^[6-9]\d{9}$/.test(v),"Enter 10 digits starting with 6, 7, 8 or 9.");
+chk("photo",!photoData,$("photo").dataset.msg||"Upload a photograph.");
+return ok}
+$("phone").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"")});
+$("name").addEventListener("input",function(){this.value=this.value.replace(/[^A-Za-z .'-]/g,"")});
+
+/* photo: any size in, shrunk before upload */
+$("photo").addEventListener("change",function(){
+var f=this.files[0],inp=this;photoData="";inp.dataset.msg="";$("frame").textContent="Photo preview";
+if(!f)return;
+function fail(m){inp.dataset.msg=m;inp.value="";setErr("photo",m)}
+if(["image/jpeg","image/png"].indexOf(f.type)<0)return fail("Use a JPG or PNG image.");
+var r=new FileReader();
+r.onload=function(){var im=new Image();im.onload=function(){
+var s=Math.min(1,400/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*s),h=Math.round(im.naturalHeight*s);
+var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+photoData=c.toDataURL("image/jpeg",0.82);setErr("photo","");
+$("frame").innerHTML="";var t=new Image();t.src=photoData;t.alt="Photo preview";$("frame").appendChild(t)};
+im.onerror=function(){fail("This file could not be read as an image.")};im.src=r.result};
+r.readAsDataURL(f)});
+function clearAll(){photoData="";$("photo").dataset.msg="";$("frame").textContent="Photo preview";document.querySelectorAll("#f .err").forEach(function(e){e.textContent=""});document.querySelectorAll("#f .invalid").forEach(function(e){e.classList.remove("invalid")})}
+$("f").addEventListener("reset",clearAll);
+
+/* preview, then save to Google Sheets */
+$("f").addEventListener("submit",function(e){
+e.preventDefault();note($("msg"),"");
+if(!validate()){var first=document.querySelector("#f .invalid");if(first)first.focus();return}
+pending={name:$("name").value.trim(),gender:document.querySelector('input[name="gender"]:checked').value,age:+$("age").value,degree:$("degree").value,role:$("role").value,company:$("company").value,email:$("email").value.trim(),phone:$("phone").value,photo:photoData,ts:new Date().toISOString()};
+showPreview(pending)});
+function showPreview(rec){
+var rows=[["Name",rec.name],["Gender",rec.gender],["Age",rec.age],["Degree",rec.degree],["Job role",rec.role],["Company",rec.company],["Email",rec.email],["Contact number",rec.phone]];
+$("pvdl").innerHTML=rows.map(function(r){return "<dt>"+r[0]+"</dt><dd>"+esc(r[1])+"</dd>"}).join("");
+$("pvph").innerHTML="";var t=new Image();t.src=rec.photo;t.alt="Photo of "+rec.name;$("pvph").appendChild(t);
+note($("pmsg"),"");$("f").hidden=true;$("pv").hidden=false;window.scrollTo(0,0)}
+$("pedit").onclick=function(){$("pv").hidden=true;$("f").hidden=false};
+$("pconf").onclick=function(){
+if(!pending)return;var b=$("pconf");b.disabled=true;note($("pmsg"),"Saving to Google Sheets…");
+post("add",{record:pending}).then(function(){
+pending=null;$("f").reset();clearAll();$("pv").hidden=true;$("f").hidden=false;note($("msg"),"Student saved to Google Sheets. You can add another.","good")
+}).catch(function(e){note($("pmsg"),why(e),"bad")}).then(function(){b.disabled=false})};
+
+/* PDF */
+function makePdf(rec){
+var J=window.jspdf&&window.jspdf.jsPDF;if(!J)return null;
+var d=new J({unit:"mm",format:"a4"});
+d.setFillColor(27,58,107);d.rect(0,0,210,28,"F");
+d.setTextColor(255,255,255);d.setFont("helvetica","bold");d.setFontSize(18);d.text("Student Job Details",15,18);
+if(/^data:image\/jpeg;base64,/.test(rec.photo||"")){try{d.addImage(rec.photo,"JPEG",160,40,35,45)}catch(e){}}
+d.setDrawColor(213,221,232);d.rect(160,40,35,45);
+var rows=[["Name",rec.name],["Gender",rec.gender],["Age",rec.age],["Degree",rec.degree],["Job role",rec.role],["Company",rec.company],["Email",rec.email],["Contact number",rec.phone]];
+var y=48;
+rows.forEach(function(r){d.setFont("helvetica","normal");d.setFontSize(10);d.setTextColor(91,107,130);d.text(r[0],15,y);
+d.setFont("helvetica","bold");d.setFontSize(12);d.setTextColor(20,33,61);d.text(String(r[1]),58,y,{maxWidth:95});y+=12});
+d.setDrawColor(213,221,232);d.line(15,y+4,195,y+4);
+d.setFont("helvetica","normal");d.setFontSize(9);d.setTextColor(91,107,130);
+d.text("Submitted "+(rec.ts?new Date(rec.ts).toLocaleString():new Date().toLocaleString()),15,y+11);
+return d.output("arraybuffer")}
+function savePdf(rec,el){
+var buf=makePdf(rec);if(!buf)return note(el,"The PDF tool did not load. Check your connection and try again.","bad");
+var nm=String(rec.name).replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"")||"student";
+saveFile("student-"+nm+".pdf",buf,"application/pdf");note(el,"PDF downloaded.","good")}
+$("ppdf").onclick=function(){if(pending)savePdf(pending,$("pmsg"))};
+
+/* admin dashboard (checked by the Apps Script, not by this page) */
+function load(){
+note($("dmsg"),"Loading from Google Sheets…");
+return post("list",cred).then(function(j){records=j.records||[];note($("dmsg"),"");render()}).catch(function(e){note($("dmsg"),why(e),"bad")})}
+$("lf").addEventListener("submit",function(e){
+e.preventDefault();var b=$("lf").querySelector("button");b.disabled=true;$("lerr").textContent="";
+cred={user:$("u").value.trim(),pass:$("pw").value};
+post("list",cred).then(function(j){records=j.records||[];$("pw").value="";$("lf").hidden=true;$("dash").hidden=false;note($("dmsg"),"");render()})
+.catch(function(er){cred=null;$("lerr").textContent=why(er)}).then(function(){b.disabled=false})});
+$("out").onclick=function(){cred=null;records=[];$("dash").hidden=true;$("lf").hidden=false;$("u").value="";$("pw").value="";note($("dmsg"),"")};
+$("ref").onclick=load;
+$("q").addEventListener("input",render);
+function visible(){var q=$("q").value.trim().toLowerCase();if(!q)return records;
+return records.filter(function(r){return [r.name,r.email,r.company,r.degree,r.role].join(" ").toLowerCase().indexOf(q)>-1})}
+function fmt(ts){var d=new Date(ts);return isNaN(d)?"":d.toLocaleString([], {dateStyle:"medium",timeStyle:"short"})}
+function render(){
+var list=visible();$("count").textContent=records.length;$("empty").hidden=list.length>0;
+$("empty").textContent=records.length?"No submissions match your search.":"No submissions to show yet.";
+$("rows").innerHTML=list.map(function(r){
+var img=/^[A-Za-z0-9_-]+$/.test(r.photoId||"")?"<img src=\"https://drive.google.com/thumbnail?id="+r.photoId+"&sz=w100\" alt=\"Photo of "+esc(r.name)+"\">":"";
+return "<tr><td>"+img+"</td><td>"+esc(r.name)+"</td><td>"+esc(r.gender)+"</td><td>"+esc(r.age)+"</td><td>"+esc(r.degree)+"</td><td>"+esc(r.role)+"</td><td>"+esc(r.company)+"</td><td>"+esc(r.email)+"</td><td>"+esc(r.phone)+"</td><td>"+esc(fmt(r.ts))+"</td><td style=\"white-space:nowrap\"><button type=\"button\" class=\"del\" style=\"color:var(--brand);border-color:var(--brand)\" data-pdf=\""+esc(r.id)+"\">PDF</button> <button type=\"button\" class=\"del\" data-id=\""+esc(r.id)+"\">Delete</button></td></tr>"}).join("")}
+function find(id){return records.filter(function(x){return x.id===id})[0]}
+$("rows").addEventListener("click",function(e){
+var pid=e.target.getAttribute("data-pdf"),id=e.target.getAttribute("data-id");
+if(pid){var r=find(pid);if(!r)return;note($("dmsg"),"Preparing PDF…");
+var go=function(p){r.photo=p;savePdf(r,$("dmsg"))};
+if(!r.photoId)return go("");
+post("photo",Object.assign({id:r.photoId},cred)).then(function(j){go(j.photo)}).catch(function(){go("")});return}
+if(!id||!window.confirm("Delete this submission? This cannot be undone."))return;
+post("delete",Object.assign({id:id},cred)).then(load).catch(function(er){note($("dmsg"),why(er),"bad")})});
+
+/* CSV */
+function cell(v){v=v==null?"":String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
+$("csv").onclick=function(){
+var list=visible();if(!list.length)return note($("dmsg"),"There are no submissions to download.","bad");
+var lines=[["S.No","Submitted","Name","Gender","Age","Degree","Job role","Company","Email","Contact number"].map(cell).join(",")];
+list.forEach(function(r,i){lines.push([i+1,r.ts,r.name,r.gender,r.age,r.degree,r.role,r.company,r.email,r.phone].map(cell).join(","))});
+saveFile("student-job-details-"+new Date().toISOString().slice(0,10)+".csv","\ufeff"+lines.join("\r\n"),"text/csv;charset=utf-8");note($("dmsg"),"CSV downloaded.","good")};
+})();
+</script>
+</body>
+</html>
